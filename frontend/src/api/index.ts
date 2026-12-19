@@ -4,6 +4,7 @@ export * from './types';
 export { authApi } from './auth';
 export { meApi } from './me';
 export { accountsApi, statementsApi } from './accounts';
+export { grantsApi, sharedApi } from './delegation';
 export { payeesApi, transfersApi, scheduledApi, perTransferLimit } from './payments';
 export { cardsApi } from './cards';
 export { kycApi, documentsApi, kycReviewApi } from './kyc';

@@ -88,6 +88,45 @@ export interface Account {
   createdAt: string;
 }
 
+/** Delegated access (backend modules/delegation). */
+export type GrantScope = 'balance' | 'transactions' | 'statements';
+export type GrantStatus = 'pending' | 'active' | 'revoked' | 'expired';
+
+/** A grant as shown to the account owner who issued it. */
+export interface GrantView {
+  id: string;
+  accountId: string;
+  granteeEmailMasked: string | null;
+  scopes: GrantScope[];
+  status: GrantStatus;
+  label: string | null;
+  createdAt: string;
+  acceptedAt: string | null;
+  expiresAt: string;
+  revokedAt: string | null;
+}
+
+/** POST /api/accounts/:id/grants - the token is returned exactly once. */
+export interface InviteResult {
+  grant: GrantView;
+  inviteToken: string;
+}
+
+/** An account someone else has shared with you. */
+export interface SharedAccount {
+  grantId: string;
+  accountId: string;
+  type: AccountType;
+  status: AccountStatus;
+  currency: Currency;
+  nickname: string | null;
+  accountNumber: string;
+  balance: string;
+  available: string;
+  scopes: GrantScope[];
+  expiresAt: string;
+}
+
 /** GET /api/accounts/:id (single-account view). */
 export interface AccountView extends Account {
   overdraftLimit: string;

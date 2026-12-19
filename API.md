@@ -28,6 +28,14 @@ All paths are under the API origin. Auth is a cookie session; state-changing req
 - GET /api/accounts/:id/statements -> monthly list ; GET /api/statements/:id/download?format=csv|pdf
 - GET /api/accounts/:id/details -> full account number + routing info (step-up)
 
+## delegated access (`/api/accounts/:id/grants`, `/api/grants`, `/api/shared`)
+- GET /api/accounts/:accountId/grants?status&grantee&sort&dir&limit -> {items:[{id, accountId, granteeEmailMasked, scopes, status, label, createdAt, acceptedAt, expiresAt, revokedAt}]} (owner)
+- POST /api/accounts/:accountId/grants {granteeEmail, scopes:[balance|transactions|statements], label?, expiresInDays?} -> {grant, inviteToken} (owner, step-up; token returned once, stored hashed)
+- POST /api/grants/accept {token} -> grant (grantee must be the invited address)
+- DELETE /api/grants/:id -> grant (grantor only, step-up)
+- GET /api/shared -> {items:[{grantId, accountId, type, status, currency, nickname, accountNumber, balance, available, scopes, expiresAt}]} (viewer)
+- GET /api/shared/:accountId -> one shared account (viewer; each read recorded in account_access_views)
+
 ## payments (`/api/payees`, `/api/transfers`, `/api/scheduled-transfers`, `/api/webhooks/payments`)
 - GET/POST /api/payees {name, accountNumber, routingNumber, nickname?} (step-up; 24h cooling-off with reduced limit) ; DELETE /api/payees/:id
 - POST /api/transfers/internal {fromAccountId, toAccountId, amount, currency, memo?} (own accounts) [Idempotency-Key]

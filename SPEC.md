@@ -71,3 +71,18 @@ Cross-module data needs (e.g. admin viewing transfers) go through core tables (l
 - `test/helpers.ts` gives `createUser({role, stepUp})`, `as(user).post(...)` (sets cookie + CSRF + Origin), `anon()`, `createFundedAccount(ownerId, minor, currency)`.
 - Write thorough tests including **negative security tests** (IDOR, missing CSRF, wrong role, validation, double-spend/idempotency, step-up).
 - `npx tsc --noEmit -p .` must pass.
+
+## Delegated account access (module `delegation`)
+A customer may grant another registered customer time-boxed, read-only access to ONE of their
+accounts (an accountant, a spouse, a bookkeeper), without sharing credentials.
+
+- Invitations are addressed to an email; the token is random, returned to the grantor exactly
+  once and stored only as a keyed hash, like every other bearer token in this codebase.
+- A grant always names one account and one grantor, always expires, and may be revoked by the
+  grantor at any time. Revocation and expiry take effect on the next request.
+- Issuing and revoking a grant requires step-up authentication; both are audited.
+- Viewers get read-only views bounded by the grant's scopes. A viewer must never be able to read
+  an account they do not hold a live grant for, and a viewer's view must not expose more of the
+  account than the owner's own list view does.
+- Every delegated read is recorded in `account_access_views` so the grantor and compliance can
+  reconstruct third-party access to an account.
