@@ -5,5 +5,6 @@ import { module as payments } from './payments/index.js';
 import { module as cards } from './cards/index.js';
 import { module as kyc } from './kyc/index.js';
 import { module as admin } from './admin/index.js';
+import { module as delegation } from './delegation/index.js';
 
-export const moduleDefs: ModuleDef[] = [auth, accounts, payments, cards, kyc, admin];
+export const moduleDefs: ModuleDef[] = [auth, accounts, delegation, payments, cards, kyc, admin];
